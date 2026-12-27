@@ -19,7 +19,7 @@
                 sum(
                   sum(
                     kube_persistentvolume_capacity_bytes{
-                      %(openCostSelector)s
+                      %(kubeStateMetricsSelector)s
                     }
                     / 1024 / 1024 / 1024
                   ) by (%(clusterLabel)s, persistentvolume)
@@ -65,7 +65,7 @@
                       sum(
                         (
                           kube_persistentvolume_capacity_bytes{
-                            %(openCostSelector)s
+                            %(kubeStateMetricsSelector)s
                           } / 1024 / 1024 / 1024
                         )
                         * on (%(clusterLabel)s, persistentvolume)
@@ -96,7 +96,7 @@
                       sum(
                         (
                           kube_persistentvolume_capacity_bytes{
-                            %(openCostSelector)s
+                            %(kubeStateMetricsSelector)s
                           } / 1024 / 1024 / 1024
                         )
                         * on (%(clusterLabel)s, persistentvolume)
@@ -129,7 +129,7 @@
                       sum(
                         (
                           kube_persistentvolume_capacity_bytes{
-                            %(openCostSelector)s
+                            %(kubeStateMetricsSelector)s
                           } / 1024 / 1024 / 1024
                         )
                         * on (%(clusterLabel)s, persistentvolume)
