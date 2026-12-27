@@ -23,7 +23,7 @@ tests:
     input_series:
       - series: pv_hourly_cost{job="opencost", persistentvolume="test-pv"}
         values: "10x35"
-      - series: kube_persistentvolume_capacity_bytes{job="opencost", persistentvolume="test-pv"}
+      - series: kube_persistentvolume_capacity_bytes{job="kube-state-metrics", persistentvolume="test-pv"}
         values: "1000000000000x35"
     alert_rule_test:
       - eval_time: 35m
@@ -53,7 +53,7 @@ tests:
     input_series:
       - series: 'node_total_hourly_cost{job="opencost", node="test-node"}'
         values: "1x12 2000x3"
-      - series: 'kube_persistentvolume_capacity_bytes{job="opencost", persistentvolume="pv1"}'
+      - series: 'kube_persistentvolume_capacity_bytes{job="kube-state-metrics", persistentvolume="pv1"}'
         values: "10737418240x15" # 10 GiB
       - series: 'pv_hourly_cost{job="opencost", cluster="test-cluster", persistentvolume="pv1"}'
         values: "0.01x15"
